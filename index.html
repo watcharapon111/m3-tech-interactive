@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ความสัมพันธ์ของเทคโนโลยีกับศาสตร์อื่น ม.3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Design -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+
+    <header class="glass-panel">
+        <h1><i class="fa-solid fa-microchip"></i> เทคโนโลยีกับศาสตร์อื่น (ม.3)</h1>
+        <p>สื่อการเรียนรู้แบบโต้ตอบ สนุกและเข้าใจง่าย</p>
+        <nav>
+            <button class="nav-btn active" data-target="explorer"><i class="fa-solid fa-compass"></i> สำรวจศาสตร์ต่างๆ</button>
+            <button class="nav-btn" data-target="simulation"><i class="fa-solid fa-gamepad"></i> จำลองสถานการณ์</button>
+            <button class="nav-btn" data-target="quiz"><i class="fa-solid fa-puzzle-piece"></i> แบบทดสอบ</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section 1: Explorer -->
+        <section id="explorer" class="content-section active">
+            <h2 class="section-title">สำรวจความสัมพันธ์</h2>
+            <div class="category-tabs">
+                <button class="cat-btn active" data-cat="science">วิทยาศาสตร์</button>
+                <button class="cat-btn" data-cat="math">คณิตศาสตร์</button>
+                <button class="cat-btn" data-cat="humanities">มนุษยศาสตร์</button>
+            </div>
+            <div class="cards-container" id="cards-container">
+                <!-- Cards injected by JS -->
+            </div>
+        </section>
+
+        <!-- Section 2: Simulation -->
+        <section id="simulation" class="content-section hidden">
+            <h2 class="section-title">จำลองสถานการณ์</h2>
+            
+            <div class="sim-container glass-panel">
+                <h3><i class="fa-solid fa-car"></i> ระบบตรวจจับความเร็วรถ (คณิตศาสตร์ + ฟิสิกส์)</h3>
+                <p>สมมติระยะทางระหว่างกล้อง 1 และ 2 คือ 1,000 เมตร ทดลองปรับเวลาที่รถใช้เดินทางเพื่อดูว่าความเร็วเกินกำหนดหรือไม่</p>
+                <div class="speed-sim">
+                    <div class="road">
+                        <div class="camera cam1">กล้อง 1</div>
+                        <div class="camera cam2">กล้อง 2</div>
+                        <div class="car" id="sim-car"><i class="fa-solid fa-car-side"></i></div>
+                    </div>
+                    <div class="sim-controls">
+                        <label>เวลาที่ใช้ (วินาที): <span id="time-val">30</span> วิ</label>
+                        <input type="range" id="time-slider" min="15" max="60" value="30">
+                        <button id="run-sim-btn" class="btn primary">ทดสอบวิ่ง</button>
+                    </div>
+                    <div class="sim-result" id="sim-result">
+                        <p>ความเร็ว: <span>-</span> กม./ชม.</p>
+                        <div class="status">รอการทดสอบ...</div>
+                        <p class="sim-explanation" id="speed-explanation" style="font-size: 0.9rem; margin-top: 10px; color: #64748b;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sim-container glass-panel mt-4">
+                <h3><i class="fa-solid fa-bolt"></i> การวัดค่าแบตเตอรี่ด้วยมัลติมิเตอร์</h3>
+                <p>ลากหัววัดสีแดงไปที่ขั้วบวก (+) และสีดำไปที่ขั้วลบ (-) เพื่อตรวจสอบสภาพแบตเตอรี่</p>
+                <div class="multimeter-sim">
+                    <div class="multimeter">
+                        <div class="screen" id="mm-screen">0.00</div>
+                        <div class="dial">V</div>
+                    </div>
+                    <div class="probes">
+                        <div class="probe red" draggable="true" id="probe-red"></div>
+                        <div class="probe black" draggable="true" id="probe-black"></div>
+                    </div>
+                    <div class="battery-area">
+                        <div class="battery" id="battery-target">
+                            <div class="terminal pos">+</div>
+                            <div class="terminal neg">-</div>
+                        </div>
+                        <div id="battery-status" class="status"></div>
+                        <p class="sim-explanation" id="mm-explanation" style="font-size: 0.9rem; margin-top: 10px; color: #64748b;"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Quiz -->
+        <section id="quiz" class="content-section hidden">
+            <h2 class="section-title">แบบทดสอบจับคู่ศาสตร์และเทคโนโลยี</h2>
+            
+            <!-- Pre-Quiz Form -->
+            <div id="pre-quiz-form" class="glass-panel" style="max-width: 500px; margin: 0 auto 2rem; padding: 2rem;">
+                <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--primary);">ลงทะเบียนก่อนทำแบบทดสอบ</h3>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">ชื่อ - นามสกุล:</label>
+                    <input type="text" id="student-name" placeholder="ด.ช. / ด.ญ. ..." style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-family: 'Prompt', sans-serif;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">เลขที่:</label>
+                    <input type="number" id="student-number" placeholder="เช่น 1, 2, 3" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-family: 'Prompt', sans-serif;">
+                </div>
+                <button id="start-quiz-btn" class="btn primary" style="width: 100%;">เริ่มทำแบบทดสอบ</button>
+            </div>
+
+            <div id="quiz-main-area" class="hidden">
+                <p style="text-align:center; margin-bottom: 2rem; color: #475569;">คุณ <span id="display-sname" style="font-weight:bold; color:var(--primary);"></span> เลขที่ <span id="display-snum" style="font-weight:bold; color:var(--primary);"></span><br>ลากแผ่นป้ายเทคโนโลยีด้านล่างไปใส่ในกล่องศาสตร์ที่เกี่ยวข้องให้ถูกต้อง</p>
+                <div class="quiz-container glass-panel">
+                    <div class="drop-zones">
+                        <div class="drop-zone" data-category="วิทยาศาสตร์">
+                            <h3><i class="fa-solid fa-flask"></i> วิทยาศาสตร์</h3>
+                            <div class="drop-area"></div>
+                        </div>
+                        <div class="drop-zone" data-category="คณิตศาสตร์">
+                            <h3><i class="fa-solid fa-calculator"></i> คณิตศาสตร์</h3>
+                            <div class="drop-area"></div>
+                        </div>
+                        <div class="drop-zone" data-category="มนุษยศาสตร์">
+                            <h3><i class="fa-solid fa-book"></i> มนุษยศาสตร์</h3>
+                            <div class="drop-area"></div>
+                        </div>
+                    </div>
+                    <div class="drag-items" id="drag-items">
+                        <!-- Items injected by JS -->
+                    </div>
+                    <div class="quiz-actions" id="quiz-actions-container">
+                        <button id="check-quiz" class="btn success">ส่งคำตอบ</button>
+                        <button id="reset-quiz" class="btn outline">ล้างค่าทำใหม่</button>
+                    </div>
+                    
+                    <!-- Result Summary Area -->
+                    <div id="quiz-result-area" class="hidden" style="margin-top: 2rem; border-top: 2px dashed #cbd5e1; padding-top: 2rem;">
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <h2 style="color: var(--primary); font-size: 2.5rem; margin-bottom: 0.5rem;" id="final-score-display">0 / 10</h2>
+                            <p id="save-status" style="color: #64748b; font-size: 0.9rem;">กำลังบันทึกคะแนน...</p>
+                        </div>
+                        
+                        <h3 style="color: var(--dark); margin-bottom: 1rem;"><i class="fa-solid fa-list-check"></i> เฉลยและคำอธิบาย</h3>
+                        <div id="explanation-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <!-- Explanations injected by JS -->
+                        </div>
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <button id="retry-quiz" class="btn primary">ทำแบบทดสอบอีกครั้ง</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
